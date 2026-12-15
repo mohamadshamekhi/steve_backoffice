@@ -139,7 +139,7 @@ const PostPayShippingTag = () => (
       <circle cx="5.5" cy="19" r="1.5" />
       <circle cx="16.5" cy="19" r="1.5" />
     </svg>
-    پس‌کرایه باربری
+    پس‌کرایه
   </span>
 );
 
@@ -438,7 +438,7 @@ const List: React.FC = () => {
           item.PriceAtTime * item.Quantity - (item.DiscountAmount || 0),
       })),
       subtotal: o.subtotal_amount,
-      shippingCost: o.shipping_amount || o.shipping?.cost,
+      shippingCost: o.shipping_amount,
       discount: o.total_discount_amount || undefined,
       discountCode:
         o.applied_discounts
@@ -1177,7 +1177,7 @@ const List: React.FC = () => {
                   </div>
                 </div>
                 <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  {formatPrice(selectedOrder.shipping.cost || 0)}
+                  {formatPrice(selectedOrder.shipping_amount || 0)}
                 </span>
               </div>
             )}
@@ -1270,7 +1270,7 @@ const List: React.FC = () => {
                       </span>
                     )}
                   </span>
-                  <span>{formatPrice(selectedOrder.shipping?.cost || 0)}</span>
+                  <span>{formatPrice(selectedOrder.shipping_amount || 0)}</span>
                 </div>
                 {selectedOrder.final_amount < selectedOrder.subtotal_amount && (
                   <div className="flex justify-between text-green-600 dark:text-green-400">

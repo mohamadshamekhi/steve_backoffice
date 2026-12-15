@@ -12,23 +12,14 @@ import { Badge, Button, Table } from 'libs/ui';
 import { Dropdown } from 'libs/ui/dropdown/Dropdown';
 import { Case, Switch } from 'libs/utilities';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
 import Edit from '../edit';
-
-interface ShippingProps {
-    id: string;
-    name: string;
-    cost: string;
-    description: string;
-    is_active: boolean;
-    created_at: string;
-    updated_at: string;
-}
+import type { Shipping } from '../shipping.form';
 
 interface ActionCellProps {
-    data: ShippingProps;
+    data: Shipping;
     onChanged: () => void;
 }
 
@@ -115,6 +106,30 @@ const ActionCell = ({ data, onChanged }: ActionCellProps) => {
     );
 };
 
+const PricingCell = ({ shipping }: { shipping: Shipping }) => {
+    const cities = shipping.free_cities?.map((c) => c.city) ?? [];
+    const onlyCities = shipping.is_free && shipping.free_scope === 'cities';
+    const freeEverywhere = shipping.is_free && !onlyCities;
+
+    return (
+        <div className='flex flex-wrap items-center gap-1.5'>
+            {freeEverywhere && <Badge color='success'>رایگان برای همه</Badge>}
+            {onlyCities && (
+                <span title={cities.join('، ')}>
+                    <Badge color='success'>
+                        رایگان: {cities.slice(0, 2).join('، ')}
+                        {cities.length > 2 && ` و ${(cities.length - 2).toLocaleString('fa-IR')} شهر دیگر`}
+                    </Badge>
+                </span>
+            )}
+            {shipping.is_post_pay && <Badge color='warning'>پس‌کرایه</Badge>}
+            {!freeEverywhere && !shipping.is_post_pay && shipping.cost > 0 && (
+                <span>{shipping.cost.toLocaleString('fa-IR')} تومان</span>
+            )}
+        </div>
+    );
+};
+
 const List: React.FC = () => {
     const [page, setPage] = useState(1);
 
@@ -124,76 +139,81 @@ const List: React.FC = () => {
         fetcher(url, 'dashboard', 'GET')
     );
 
-    const columns: ColumnDef<ShippingProps>[] = [
-        {
-            accessorKey: 'id',
-            header: '#',
-            cell: ({ row }) => row.index + 1,
-            enableSorting: true,
-            maxSize: 50
-        },
+    // ثابت ماندن columns لازم است: وگرنه با هر رندر سلول‌ها remount و مودال ویرایش بسته می‌شود
+    const columns = useMemo<ColumnDef<Shipping>[]>(
+        () => [
+            {
+                accessorKey: 'id',
+                header: '#',
+                cell: ({ row }) => row.index + 1,
+                enableSorting: true,
+                maxSize: 50
+            },
 
-        {
-            accessorKey: 'name',
-            header: 'نام',
-            enableResizing: true,
-            filterFn: 'includesString',
-            enableSorting: true,
-            cell: ({ row }) => (
-                <div className='flex items-center gap-2'>
-                    <div className='line-clamp-1 text-ellipsis'>{row?.original?.name}</div>
-                    {row?.original?.name === FREIGHT_SHIPPING_NAME && <Badge color='warning'>ویژه</Badge>}
-                </div>
-            )
-        },
-        {
-            accessorKey: 'description',
-            header: 'توضیحات',
-            enableResizing: true,
-            filterFn: 'includesString',
-            enableSorting: false,
-            cell: ({ row }) => <div className='line-clamp-1 text-ellipsis'>{row?.original?.description}</div>
-        },
-
-        {
-            accessorKey: 'cost',
-            header: 'هزینه',
-            filterFn: 'includesString'
-        },
-        {
-            accessorKey: 'is_active',
-            header: 'وضعیت',
-            enableSorting: false,
-            cell: ({ row }) =>
-                row?.original?.is_active ? (
-                    <Badge color='success'>فعال</Badge>
-                ) : (
-                    <Badge color='error'>غیرفعال</Badge>
+            {
+                accessorKey: 'name',
+                header: 'نام',
+                enableResizing: true,
+                filterFn: 'includesString',
+                enableSorting: true,
+                cell: ({ row }) => (
+                    <div className='flex items-center gap-2'>
+                        <div className='line-clamp-1 text-ellipsis'>{row?.original?.name}</div>
+                        {row?.original?.name === FREIGHT_SHIPPING_NAME && <Badge color='warning'>ویژه</Badge>}
+                    </div>
                 )
-        },
-        {
-            accessorKey: 'created_at',
-            header: 'تاریخ ثبت',
-            filterFn: 'includesString',
-            cell: ({ row }) => {
-                return new Date(row?.original?.created_at).toLocaleDateString('fa-IR');
+            },
+            {
+                accessorKey: 'description',
+                header: 'توضیحات',
+                enableResizing: true,
+                filterFn: 'includesString',
+                enableSorting: false,
+                cell: ({ row }) => <div className='line-clamp-1 text-ellipsis'>{row?.original?.description}</div>
+            },
+
+            {
+                accessorKey: 'cost',
+                header: 'هزینه',
+                enableSorting: true,
+                cell: ({ row }) => <PricingCell shipping={row.original} />
+            },
+            {
+                accessorKey: 'is_active',
+                header: 'وضعیت',
+                enableSorting: false,
+                cell: ({ row }) =>
+                    row?.original?.is_active ? (
+                        <Badge color='success'>فعال</Badge>
+                    ) : (
+                        <Badge color='error'>غیرفعال</Badge>
+                    )
+            },
+            {
+                accessorKey: 'created_at',
+                header: 'تاریخ ثبت',
+                filterFn: 'includesString',
+                cell: ({ row }) => {
+                    return new Date(row?.original?.created_at).toLocaleDateString('fa-IR');
+                }
+            },
+            {
+                accessorKey: 'updated_at',
+                header: 'تاریخ ویرایش',
+                filterFn: 'includesString',
+                cell: ({ row }) => {
+                    return new Date(row?.original?.updated_at).toLocaleDateString('fa-IR');
+                }
+            },
+            {
+                id: 'actions',
+                header: 'عملیات',
+                enableSorting: false,
+                cell: ({ row }) => <ActionCell data={row.original} onChanged={() => mutate()} />
             }
-        },
-        {
-            accessorKey: 'updated_at',
-            header: 'تاریخ ویرایش',
-            filterFn: 'includesString',
-            cell: ({ row }) => {
-                return new Date(row?.original?.updated_at).toLocaleDateString('fa-IR');
-            }
-        },
-        {
-            id: 'actions',
-            header: 'عملیات',
-            enableSorting: false,
-            cell: ({ row }) => <ActionCell data={row.original} onChanged={() => mutate()} />
-        }
-    ];
+        ],
+        [mutate]
+    );
     return (
         <ContentWrapper
             title='لیست نحوه ارسال'
@@ -207,7 +227,7 @@ const List: React.FC = () => {
             }
         >
             <div className='relative'>
-                <Table<ShippingProps>
+                <Table<Shipping>
                     headerClass='text-nowrap'
                     columns={columns}
                     data={data?.data?.shipping ?? []}

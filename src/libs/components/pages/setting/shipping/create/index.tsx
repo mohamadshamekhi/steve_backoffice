@@ -11,6 +11,8 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
+import PricingFields from '../PricingFields';
+import { toFormValues, toRequestBody } from '../shipping.form';
 
 const Create = () => {
     const router = useRouter();
@@ -18,24 +20,15 @@ const Create = () => {
     const [loading, setLoading] = useState<boolean>(false);
 
     const formik = useFormik({
-        initialValues: {
-            name: '',
-            description: '',
-            cost: 0,
-            is_active: true
-        },
+        initialValues: toFormValues(),
 
         validationSchema: toFormikValidationSchema(shippingValidationSchema),
 
         onSubmit: async (values) => {
-            console.log('submit values', values);
             try {
                 setLoading(true);
                 const { status } = await fetcher(ApiKeys.POST_SHIPPING, 'dashboard', 'POST', {
-                    body: {
-                        ...values,
-                        cost: Number(values.cost)
-                    }
+                    body: toRequestBody(values)
                 });
 
                 if (status !== 400) {
@@ -65,7 +58,7 @@ const Create = () => {
             }
         >
             <form className='grid grid-cols-1 gap-y-2 md:grid-cols-2 md:gap-2' onSubmit={formik.handleSubmit}>
-                <Fieldset label='نام' name='name' touched={formik.touched} errors={formik.errors} className='w-full'>
+                <Fieldset label='نام' name='name' touched={formik.touched} errors={formik.errors} className='col-span-full w-full'>
                     <Input
                         name='name'
                         type='text'
@@ -75,23 +68,12 @@ const Create = () => {
                     />
                 </Fieldset>
 
-                <Fieldset label='هزینه' name='cost' touched={formik.touched} errors={formik.errors} className='w-full'>
-                    <Input
-                        name='cost'
-                        type='text'
-                        error={Boolean(formik.touched.cost && formik.errors.cost)}
-                        onChange={formik.handleChange}
-                        value={formik.values.cost}
-                        hint='هزینه را با اعداد انگلیسی وارد کنید'
-                    />
-                </Fieldset>
-
                 <Fieldset
                     label='توضیحات'
                     name='description'
                     touched={formik.touched}
                     errors={formik.errors}
-                    className='col-span-2 w-full'
+                    className='col-span-full w-full'
                 >
                     <TextArea
                         name='description'
@@ -100,6 +82,13 @@ const Create = () => {
                         value={formik.values.description}
                     />
                 </Fieldset>
+
+                <PricingFields
+                    values={formik.values}
+                    errors={formik.errors}
+                    touched={formik.touched}
+                    setValues={formik.setValues}
+                />
 
                 <Fieldset
                     label='فعال کردن'
@@ -124,7 +113,7 @@ const Create = () => {
                     loading={loading}
                     size='sm'
                     type='submit'
-                    className='col-span-2 mr-auto ml-0 w-fit'
+                    className='col-span-full mr-auto ml-0 w-fit'
                 >
                     افزودن
                 </Button>
