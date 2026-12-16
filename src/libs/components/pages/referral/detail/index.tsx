@@ -5,6 +5,7 @@ import ApiKeys from 'libs/api/keys';
 import Pagination from 'libs/components/common/Pagination';
 import { IReferralDetail } from 'libs/models/referral.model';
 import { Badge } from 'libs/ui';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import useSWR from 'swr';
 import { formatReferralDate, INVITEE_SOURCE_CONFIG, INVITEE_STATUS_CONFIG } from '../constants';
@@ -20,7 +21,7 @@ const SummaryRow = ({ label, value }: { label: string; value: React.ReactNode })
 );
 
 const Detail = ({ userId }: { userId: string }) => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
     const limit = 25;
 
     const { data, isLoading } = useSWR(

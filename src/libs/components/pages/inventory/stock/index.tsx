@@ -19,6 +19,7 @@ import { usePermission } from 'libs/hooks/usePermission';
 import { IStockRow } from 'libs/models/warehouse.model';
 import ROUTES from 'libs/constants/routes/routes.constants';
 import { Badge, Button, CSelect, Input, Link, Switch, Table } from 'libs/ui';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import useSWR from 'swr';
 import { ExportButton } from 'libs/components/pages/report/shared';
@@ -51,10 +52,10 @@ const InventoryStock = () => {
     const canAdjust = usePermission(INVENTORY_ADJUST);
     const canConfigure = usePermission(INVENTORY_UPDATE_STOCK_CONFIG);
 
-    const [page, setPage] = useState(1);
-    const [stockFilter, setStockFilter] = useState<StockFilter>('');
-    const [threshold, setThreshold] = useState('3');
-    const [includeSecondHand, setIncludeSecondHand] = useState(false);
+    const [page, setPage] = usePersistedState('page', 1);
+    const [stockFilter, setStockFilter] = usePersistedState<StockFilter>('stockFilter', '');
+    const [threshold, setThreshold] = usePersistedState('threshold', '3');
+    const [includeSecondHand, setIncludeSecondHand] = usePersistedState('includeSecondHand', false);
     const [backfillOpen, setBackfillOpen] = useState(false);
 
     const filterParams = stockFilterParams(stockFilter, threshold, includeSecondHand);

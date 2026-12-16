@@ -23,6 +23,7 @@ import {
 import { usePermission } from 'libs/hooks/usePermission';
 import { IPurchase } from 'libs/models/warehouse.model';
 import { Badge, CSelect, DatePicker, Link, Table } from 'libs/ui';
+import { usePersistedState, usePersistedDate } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { DateObject } from 'react-multi-date-picker';
 import useSWR from 'swr';
@@ -31,12 +32,12 @@ const PurchaseList = () => {
     const canCreate = usePermission(PURCHASE_CREATE);
     const canView = usePermission(PURCHASE_VIEW);
 
-    const [page, setPage] = useState(1);
-    const [supplierId, setSupplierId] = useState('');
-    const [status, setStatus] = useState('');
-    const [paymentState, setPaymentState] = useState('');
-    const [from, setFrom] = useState<DateObject | null>(null);
-    const [to, setTo] = useState<DateObject | null>(null);
+    const [page, setPage] = usePersistedState('page', 1);
+    const [supplierId, setSupplierId] = usePersistedState('supplierId', '');
+    const [status, setStatus] = usePersistedState('status', '');
+    const [paymentState, setPaymentState] = usePersistedState('paymentState', '');
+    const [from, setFrom] = usePersistedDate('from');
+    const [to, setTo] = usePersistedDate('to');
 
     const fromDate = from ? toIsoDate(from.toDate()) : '';
     const toDate = to ? toIsoDate(to.toDate()) : '';

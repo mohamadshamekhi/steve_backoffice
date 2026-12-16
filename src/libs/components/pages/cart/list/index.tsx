@@ -6,6 +6,7 @@ import ApiKeys from 'libs/api/keys';
 import ContentWrapper from 'libs/components/common/contentWrapper/ContentWrapper';
 import Pagination from 'libs/components/common/Pagination';
 import { Table } from 'libs/ui';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import useSWR from 'swr';
 
@@ -18,7 +19,7 @@ interface CartProps {
 }
 
 const List: React.FC = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
 
     const limit = 10;
 

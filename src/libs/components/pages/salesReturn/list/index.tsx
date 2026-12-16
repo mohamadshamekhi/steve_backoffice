@@ -21,6 +21,7 @@ import { usePermission } from 'libs/hooks/usePermission';
 import { ISalesReturn, ISalesReturnListResponse } from 'libs/models/accounting.model';
 import { Badge, Button, DatePicker, Input, Table } from 'libs/ui';
 import { downloadCsv } from 'libs/utilities';
+import { usePersistedState, usePersistedDate } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { DateObject } from 'react-multi-date-picker';
 import useSWR from 'swr';
@@ -39,10 +40,10 @@ const SalesReturnList = () => {
     const canCreate = usePermission(SALES_RETURN_CREATE);
     const canView = usePermission(SALES_RETURN_VIEW);
 
-    const [page, setPage] = useState(1);
-    const [orderId, setOrderId] = useState('');
-    const [from, setFrom] = useState<DateObject | null>(null);
-    const [to, setTo] = useState<DateObject | null>(null);
+    const [page, setPage] = usePersistedState('page', 1);
+    const [orderId, setOrderId] = usePersistedState('orderId', '');
+    const [from, setFrom] = usePersistedDate('from');
+    const [to, setTo] = usePersistedDate('to');
 
     const [pickerOpen, setPickerOpen] = useState(false);
     const [selectedOrder, setSelectedOrder] = useState<IPickerOrder | null>(null);

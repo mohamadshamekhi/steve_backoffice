@@ -26,6 +26,7 @@ import { usePermission } from 'libs/hooks/usePermission';
 import { IExpense, IExpenseListResponse } from 'libs/models/accounting.model';
 import { Badge, Button, CSelect, DatePicker, Input, Table } from 'libs/ui';
 import { downloadCsv } from 'libs/utilities';
+import { usePersistedState, usePersistedDate } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { DateObject } from 'react-multi-date-picker';
 import { toast } from 'react-toastify';
@@ -39,13 +40,13 @@ const ExpenseList = () => {
     const canUpdate = usePermission(EXPENSE_UPDATE);
     const canDelete = usePermission(EXPENSE_DELETE);
 
-    const [page, setPage] = useState(1);
-    const [search, setSearch] = useState('');
-    const [category, setCategory] = useState('');
-    const [isPaid, setIsPaid] = useState('');
-    const [supplierId, setSupplierId] = useState('');
-    const [from, setFrom] = useState<DateObject | null>(null);
-    const [to, setTo] = useState<DateObject | null>(null);
+    const [page, setPage] = usePersistedState('page', 1);
+    const [search, setSearch] = usePersistedState('search', '');
+    const [category, setCategory] = usePersistedState('category', '');
+    const [isPaid, setIsPaid] = usePersistedState('isPaid', '');
+    const [supplierId, setSupplierId] = usePersistedState('supplierId', '');
+    const [from, setFrom] = usePersistedDate('from');
+    const [to, setTo] = usePersistedDate('to');
 
     const [formOpen, setFormOpen] = useState(false);
     const [editing, setEditing] = useState<IExpense | null>(null);

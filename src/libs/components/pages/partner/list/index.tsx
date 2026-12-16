@@ -10,6 +10,7 @@ import { IPartner, PartnerStatus } from 'libs/models/partner.model';
 import { Badge, Button, Table } from 'libs/ui';
 import { Modal } from 'libs/ui/modal';
 import { cn } from 'libs/utilities';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import useSWR from 'swr';
 import { formatPartnerDate, getPartnerStatusConfig, PARTNER_STATUS_TABS } from '../constants';
@@ -38,8 +39,8 @@ const ActionCell = ({ data, onDone }: { data: IPartner; onDone: () => void }) =>
 };
 
 const List = () => {
-    const [status, setStatus] = useState<'' | PartnerStatus>('pending');
-    const [page, setPage] = useState(1);
+    const [status, setStatus] = usePersistedState<'' | PartnerStatus>('status', 'pending');
+    const [page, setPage] = usePersistedState('page', 1);
     const limit = 25;
 
     const { data, isLoading, mutate } = useSWR(

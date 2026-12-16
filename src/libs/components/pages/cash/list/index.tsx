@@ -27,6 +27,7 @@ import { usePermission } from 'libs/hooks/usePermission';
 import { ICashListResponse, ICashTransaction } from 'libs/models/accounting.model';
 import { Badge, Button, CSelect, DatePicker, Table } from 'libs/ui';
 import { downloadCsv } from 'libs/utilities';
+import { usePersistedState, usePersistedDate } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { DateObject } from 'react-multi-date-picker';
 import { toast } from 'react-toastify';
@@ -48,12 +49,12 @@ const CashList = () => {
     const canCreate = usePermission(CASH_CREATE);
     const canDelete = usePermission(CASH_DELETE);
 
-    const [page, setPage] = useState(1);
-    const [direction, setDirection] = useState('');
-    const [method, setMethod] = useState('');
-    const [refType, setRefType] = useState('');
-    const [from, setFrom] = useState<DateObject | null>(null);
-    const [to, setTo] = useState<DateObject | null>(null);
+    const [page, setPage] = usePersistedState('page', 1);
+    const [direction, setDirection] = usePersistedState('direction', '');
+    const [method, setMethod] = usePersistedState('method', '');
+    const [refType, setRefType] = usePersistedState('refType', '');
+    const [from, setFrom] = usePersistedDate('from');
+    const [to, setTo] = usePersistedDate('to');
 
     const [formOpen, setFormOpen] = useState(false);
     const [deleting, setDeleting] = useState<ICashTransaction | null>(null);

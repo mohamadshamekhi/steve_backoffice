@@ -6,12 +6,13 @@ import ContentWrapper from 'libs/components/common/contentWrapper/ContentWrapper
 import Pagination from 'libs/components/common/Pagination';
 import { IPartnerShopOrder } from 'libs/models/partnerShop.model';
 import { Badge, EmptyState } from 'libs/ui';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import useSWR from 'swr';
 import { formatShopDate, formatToman, getOrderStatusConfig } from '../constants';
 
 const MyOrders = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
     const limit = 25;
 
     const { data, isLoading } = useSWR(

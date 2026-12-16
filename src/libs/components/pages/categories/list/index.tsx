@@ -14,6 +14,7 @@ import { Dropdown } from 'libs/ui/dropdown/Dropdown';
 import { Case, Switch } from 'libs/utilities';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -129,7 +130,7 @@ const ActionCell = ({ data, onUpdated, onDeleted }: ActionCellProps) => {
 };
 
 const List = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
 
     const limit = 10;
 

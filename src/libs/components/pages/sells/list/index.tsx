@@ -8,6 +8,7 @@ import Pagination from 'libs/components/common/Pagination';
 import { Button, Table } from 'libs/ui';
 import { Modal } from 'libs/ui/modal';
 import SelectInput from 'libs/ui/select';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -67,7 +68,7 @@ const getStatusColor = (status: string) => {
 };
 
 const List: React.FC = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
     const limit = 25;
 
     const { data, isLoading, mutate } = useSWR(ApiKeys.GET_ALL_SELLS(page, limit), (url: string) =>

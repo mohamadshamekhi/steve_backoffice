@@ -14,6 +14,7 @@ import { Case, formatDiscount, Switch } from 'libs/utilities';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR, { mutate } from 'swr';
@@ -291,7 +292,7 @@ const ActionCell = ({ data, onDeleted }: ActionCellProps) => {
 };
 
 const List: React.FC = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
 
     const limit = 10;
 

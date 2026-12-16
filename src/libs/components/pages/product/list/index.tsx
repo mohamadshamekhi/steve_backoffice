@@ -19,6 +19,7 @@ import Image, { StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { parseCookies } from 'nookies';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -183,13 +184,13 @@ const List = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
     const page = Number(searchParams.get('page')) || 1;
-    const [searchTerm, setSearchTerm] = useState('');
-    const [kind, setKind] = useState<'' | ProductKind>('');
-    const [salesChannel, setSalesChannel] = useState<'' | SalesChannel>('');
-    const [isPublished, setIsPublished] = useState<'' | 'true' | 'false'>('');
-    const [isSecondHand, setIsSecondHand] = useState<'' | 'true' | 'false'>('');
-    const [categoryId, setCategoryId] = useState<string>('');
-    const [brandId, setBrandId] = useState<string>('');
+    const [searchTerm, setSearchTerm] = usePersistedState('searchTerm', '');
+    const [kind, setKind] = usePersistedState<'' | ProductKind>('kind', '');
+    const [salesChannel, setSalesChannel] = usePersistedState<'' | SalesChannel>('salesChannel', '');
+    const [isPublished, setIsPublished] = usePersistedState<'' | 'true' | 'false'>('isPublished', '');
+    const [isSecondHand, setIsSecondHand] = usePersistedState<'' | 'true' | 'false'>('isSecondHand', '');
+    const [categoryId, setCategoryId] = usePersistedState<string>('categoryId', '');
+    const [brandId, setBrandId] = usePersistedState<string>('brandId', '');
     const [filterOpen, setFilterOpen] = useState(false);
     const [exporting, setExporting] = useState(false);
     const filterRef = useRef<HTMLDivElement>(null);
@@ -278,9 +279,22 @@ const List = () => {
         }
     };
 
+    // the page lives in the URL; remember it so coming back via a link (not just the
+    // browser back button) lands on the same page
+    const [savedPage, setSavedPage] = usePersistedState('urlPage', 1);
+    useEffect(() => {
+        if (!searchParams.get('page') && savedPage > 1) {
+            const params = new URLSearchParams(searchParams.toString());
+            params.set('page', String(savedPage));
+            router.replace(`?${params.toString()}`);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
     const setPage = (newPage: number) => {
         const params = new URLSearchParams(searchParams.toString());
         params.set('page', newPage.toString());
+        setSavedPage(newPage);
         router.push(`?${params.toString()}`);
     };
 

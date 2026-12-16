@@ -11,6 +11,7 @@ import { usePermission, useRole } from 'libs/hooks/usePermission';
 import { IReferralStats, IReferrerRow } from 'libs/models/referral.model';
 import { Button, Input, Link, Table } from 'libs/ui';
 import { Modal } from 'libs/ui/modal';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import useSWR from 'swr';
 import { formatPercent, formatReferralDate, REFERRAL_MANAGE, REFERRAL_ROLES, REFERRAL_VIEW } from '../constants';
@@ -43,8 +44,8 @@ const List = () => {
     const canView = usePermission(REFERRAL_VIEW) || isMarketer;
     const canManage = usePermission(REFERRAL_MANAGE) || isMarketer;
 
-    const [page, setPage] = useState(1);
-    const [minJoined, setMinJoined] = useState('0');
+    const [page, setPage] = usePersistedState('page', 1);
+    const [minJoined, setMinJoined] = usePersistedState('minJoined', '0');
     const limit = 25;
 
     const { data: statsData } = useSWR(ApiKeys.GET_REFERRAL_STATS, (url: string) =>

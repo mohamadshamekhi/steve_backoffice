@@ -9,6 +9,7 @@ import ROUTES from 'libs/constants/routes/routes.constants';
 import { usePermission } from 'libs/hooks/usePermission';
 import { IPriceReviewItem, IPriceReviewListResponse } from 'libs/models/priceReview.model';
 import { Button, Link, Table } from 'libs/ui';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -64,7 +65,7 @@ const List = () => {
     const canView = usePermission(PRICE_REVIEW_VIEW);
     const canManage = usePermission(PRICE_REVIEW_MANAGE);
 
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
     const limit = 25;
 
     const { data, isLoading, mutate } = useSWR(

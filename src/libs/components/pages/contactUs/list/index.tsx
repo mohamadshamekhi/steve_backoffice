@@ -9,6 +9,7 @@ import { useModal } from 'libs/hooks/modal/useModal';
 import { IContactUs } from 'libs/models/contactUs.model';
 import { Button, Table } from 'libs/ui';
 import { Modal } from 'libs/ui/modal';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import useSWR from 'swr';
 import Detail from '../detail';
@@ -30,7 +31,7 @@ const ActionCell = ({ data }: { data: IContactUs }) => {
 };
 
 const List = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
 
     const limit = 25;
 

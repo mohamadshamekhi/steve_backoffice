@@ -16,6 +16,7 @@ import {
 import { usePermission } from 'libs/hooks/usePermission';
 import { ISupplier } from 'libs/models/warehouse.model';
 import { Badge, Button, CSelect, Input, Table } from 'libs/ui';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -32,9 +33,9 @@ const SupplierList = () => {
     const canUpdate = usePermission(SUPPLIER_UPDATE);
     const canDelete = usePermission(SUPPLIER_DELETE);
 
-    const [page, setPage] = useState(1);
-    const [search, setSearch] = useState('');
-    const [isActive, setIsActive] = useState('');
+    const [page, setPage] = usePersistedState('page', 1);
+    const [search, setSearch] = usePersistedState('search', '');
+    const [isActive, setIsActive] = usePersistedState('isActive', '');
 
     const [formOpen, setFormOpen] = useState(false);
     const [editing, setEditing] = useState<ISupplier | null>(null);

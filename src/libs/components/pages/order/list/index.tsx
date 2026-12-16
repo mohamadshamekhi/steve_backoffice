@@ -14,6 +14,7 @@ import { Badge, Table } from "libs/ui";
 import { BadgeColor } from "libs/ui/badge/badge.types";
 import { usePermission } from "libs/hooks/usePermission";
 import { Modal } from "libs/ui/modal";
+import { usePersistedState } from "libs/hooks/usePersistedState";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import useSWR from "swr";
@@ -349,9 +350,9 @@ const SegmentedTabs = ({
 );
 
 const List: React.FC = () => {
-  const [page, setPage] = useState(1);
-  const [purchaseType, setPurchaseType] = useState("");
-  const [filters, setFilters] = useState<OrderFilters>(EMPTY_ORDER_FILTERS);
+  const [page, setPage] = usePersistedState('page', 1);
+  const [purchaseType, setPurchaseType] = usePersistedState('purchaseType', "");
+  const [filters, setFilters] = usePersistedState<OrderFilters>('filters', EMPTY_ORDER_FILTERS);
   const [filterOpen, setFilterOpen] = useState(false);
   const activeFilterCount = countActiveFilters(filters);
 

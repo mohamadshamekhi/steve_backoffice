@@ -22,6 +22,7 @@ import { Button } from 'libs/ui';
 import { Dropdown } from 'libs/ui/dropdown/Dropdown';
 import { Case, Switch } from 'libs/utilities';
 import Image from 'next/image';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -190,7 +191,7 @@ const SortableRow = ({ banner, index, onUpdated, onDeleted }: SortableRowProps) 
 };
 
 const List = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
     const limit = 10;
 
     const { isLoading, data, mutate } = useSWR(

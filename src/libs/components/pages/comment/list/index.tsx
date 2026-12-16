@@ -9,6 +9,7 @@ import { useModal } from 'libs/hooks/modal/useModal';
 import { IComment } from 'libs/models/comment.model';
 import { Badge, Button, Switch as CSwitch, Table } from 'libs/ui';
 import { Modal } from 'libs/ui/modal';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -31,7 +32,7 @@ const ActionCell = ({ data }: { data: IComment }) => {
 };
 
 const List = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
 
     const limit = 10;
 

@@ -24,6 +24,7 @@ import {
 import { IInventoryMovement } from 'libs/models/warehouse.model';
 import { Badge, Button, CSelect, DatePicker, Link, Table } from 'libs/ui';
 import { useSearchParams } from 'next/navigation';
+import { usePersistedState, usePersistedDate } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { DateObject } from 'react-multi-date-picker';
 import useSWR from 'swr';
@@ -49,16 +50,16 @@ const RelatedLink = ({ movement }: { movement: IInventoryMovement }) => {
 };
 
 const InventoryMovements = () => {
-    const [page, setPage] = useState(1);
-    const [productId, setProductId] = useState('');
-    const [variantId, setVariantId] = useState('');
-    const [supplierId, setSupplierId] = useState('');
-    const [type, setType] = useState('');
+    const [page, setPage] = usePersistedState('page', 1);
+    const [productId, setProductId] = usePersistedState('productId', '');
+    const [variantId, setVariantId] = usePersistedState('variantId', '');
+    const [supplierId, setSupplierId] = usePersistedState('supplierId', '');
+    const [type, setType] = usePersistedState('type', '');
     const searchParams = useSearchParams();
     const [refType, setRefType] = useState(searchParams.get('ref_type') ?? '');
     const [refId, setRefId] = useState(searchParams.get('ref_id') ?? '');
-    const [from, setFrom] = useState<DateObject | null>(null);
-    const [to, setTo] = useState<DateObject | null>(null);
+    const [from, setFrom] = usePersistedDate('from');
+    const [to, setTo] = usePersistedDate('to');
 
     const fromDate = from ? toIsoDate(from.toDate()) : '';
     const toDate = to ? toIsoDate(to.toDate()) : '';

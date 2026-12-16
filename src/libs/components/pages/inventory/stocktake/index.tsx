@@ -17,6 +17,7 @@ import { usePermission } from 'libs/hooks/usePermission';
 import { IStockRow } from 'libs/models/warehouse.model';
 import { Badge, Button, Input, Link, Table } from 'libs/ui';
 import { Modal } from 'libs/ui/modal';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -71,7 +72,7 @@ const InventoryStocktake = () => {
     const [searchInput, setSearchInput] = useState('');
     const [search, setSearch] = useState('');
     const [view, setView] = useState<View>('all');
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [note, setNote] = useState('');
     const [submitting, setSubmitting] = useState(false);

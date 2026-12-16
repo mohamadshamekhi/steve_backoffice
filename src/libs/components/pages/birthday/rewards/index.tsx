@@ -7,6 +7,7 @@ import ContentWrapper from 'libs/components/common/contentWrapper/ContentWrapper
 import Pagination from 'libs/components/common/Pagination';
 import { IBirthdayReward } from 'libs/models/birthday.model';
 import { Badge, Table } from 'libs/ui';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import useSWR from 'swr';
 import { formatDate } from '../constants';
@@ -55,7 +56,7 @@ const columns: ColumnDef<IBirthdayReward>[] = [
 ];
 
 const Rewards = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
     const limit = 25;
 
     const { data, isLoading } = useSWR(

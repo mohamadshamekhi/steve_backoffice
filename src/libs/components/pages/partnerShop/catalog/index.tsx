@@ -8,6 +8,7 @@ import { usePermission, useRole } from 'libs/hooks/usePermission';
 import { IPartnerShopCartItem, IPartnerShopProduct, IPartnerShopVariant } from 'libs/models/partnerShop.model';
 import { Badge, Button, EmptyState, Input } from 'libs/ui';
 import Image from 'next/image';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -184,7 +185,7 @@ const Catalog = () => {
 
     const { findItem, setItem, pendingKey } = usePartnerCart();
 
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
     const [search, setSearch] = useState('');
     const limit = 24;
 

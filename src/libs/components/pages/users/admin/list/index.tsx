@@ -10,6 +10,7 @@ import { useModal } from 'libs/hooks/modal/useModal';
 import { Button, Switch, Table } from 'libs/ui';
 import { Dropdown } from 'libs/ui/dropdown/Dropdown';
 import Link from 'next/link';
+import { usePersistedState } from 'libs/hooks/usePersistedState';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
@@ -148,7 +149,7 @@ const ActionCell = ({ data }: ActionCellProps) => {
     );
 };
 const List = () => {
-    const [page, setPage] = useState(1);
+    const [page, setPage] = usePersistedState('page', 1);
     const limit = 25;
 
     const { isLoading, data, mutate } = useSWR(ApiKeys.GET_ALL_BACKOFFICE(page, limit), (url: string) =>
